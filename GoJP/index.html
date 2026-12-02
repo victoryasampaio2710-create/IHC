@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GoJP: agenda de eventos, shows, cultura e entretenimento em João Pessoa.">
+  <title>GoJP | A cidade tem programação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="GoJP - página inicial">Go<span>JP</span><i>.</i></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">☰</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#agenda">Agenda</a>
+        <a href="#categorias">Categorias</a>
+        <a href="#sobre">Sobre o GoJP</a>
+      </nav>
+      <a class="nav-cta" href="#agenda">Explorar eventos <span>↗</span></a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> AGENDA CULTURAL E DE ENTRETENIMENTO</p>
+          <h1>A cidade tem<br><em>programação.</em><br>A gente te mostra!</h1>
+          <p class="hero-description">Shows, festivais, teatro, festas e experiências. Descubra o que está acontecendo em João Pessoa e escolha seu próximo rolê.</p>
+          <a class="button button-light" href="#agenda">Encontrar meu próximo evento <span>→</span></a>
+          <div class="hero-note"><span class="note-star">✳</span> Feito para quem gosta de viver a cidade.</div>
+        </div>
+        <div class="hero-art" aria-label="Painel gráfico colorido representando a agenda de eventos">
+          <div class="art-sticker sticker-top">VEM PRO<br>ROLÊ!</div>
+          <div class="art-disc"><div class="disc-center">GO<br>JP</div></div>
+          <div class="art-ticket"><span>AGENDA<br>ABERTA</span><b>2026</b></div>
+          <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
+          <div class="art-caption">JOÃO PESSOA • PB</div>
+        </div>
+      </div>
+      <div class="hero-bottom container"><span>DESCUBRA</span><span>ESCOLHA</span><span>VIVA</span><span class="hero-bottom-line"></span></div>
+    </section>
+
+    <section class="quick-search container" aria-label="Busca de eventos">
+      <div class="search-heading">
+        <span class="section-kicker">SEU PRÓXIMO PROGRAMA</span>
+        <h2>O que vamos fazer?</h2>
+      </div>
+      <form class="search-panel" id="searchForm">
+        <label class="search-field"><span>Buscar evento</span><input id="searchInput" type="search" placeholder="Ex.: show, festival, teatro..." aria-label="Buscar por nome ou local"></label>
+        <label class="search-field"><span>Categoria</span>
+          <select id="categoryFilter" aria-label="Filtrar por categoria">
+            <option value="all">Todas as categorias</option>
+            <option value="shows">Shows e música</option>
+            <option value="cultura">Cultura</option>
+            <option value="teatro">Teatro e dança</option>
+            <option value="festas">Festas populares</option>
+            <option value="esportes">Esportes</option>
+            <option value="outros">Outros eventos</option>
+          </select>
+        </label>
+        <label class="search-field"><span>Quando?</span><input id="dateFilter" type="date" aria-label="Filtrar a partir da data"></label>
+        <button class="button button-primary search-button" type="submit">Buscar <span>⌕</span></button>
+      </form>
+      <div class="quick-tags" id="quickTags" aria-label="Filtros rápidos">
+        <button class="tag active" data-quick="all">Todos</button>
+        <button class="tag" data-quick="free">Gratuitos</button>
+        <button class="tag" data-quick="weekend">Neste fim de semana</button>
+        <button class="tag" data-quick="shows">Shows</button>
+      </div>
+    </section>
+
+    <section class="events-section container" id="agenda">
+      <div class="section-heading">
+        <div><span class="section-kicker">AGENDA GOJP</span><h2>Tem evento chegando <span>↘</span></h2><p>Programação selecionada em João Pessoa e região.</p></div>
+        <div class="results-count" id="resultsCount" aria-live="polite"></div>
+      </div>
+      <div class="event-grid" id="eventGrid">
+        <div class="loading-state">Carregando a programação...</div>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">✳</div><h3>Nenhum evento encontrado</h3><p>Tente mudar os filtros ou buscar por outra palavra.</p>
+        <button class="button button-outline" id="clearFilters">Limpar filtros</button>
+      </div>
+      <p class="data-note"><span>ⓘ</span> Confira sempre a página oficial do organizador antes de sair. Horários e condições podem mudar.</p>
+    </section>
+
+    <section class="categories-section" id="categorias">
+      <div class="container">
+        <div class="section-heading light-heading">
+          <div><span class="section-kicker">ESCOLHA SEU CLIMA</span><h2>Qual é a vibe?</h2><p>Encontre eventos do seu jeito.</p></div>
+        </div>
+        <div class="category-grid">
+          <button class="category-card cat-music" data-category="shows"><span class="category-symbol">♫</span><span class="category-name">Shows e música</span><span class="category-arrow">↗</span></button>
+          <button class="category-card cat-culture" data-category="cultura"><span class="category-symbol">✳</span><span class="category-name">Cultura e arte</span><span class="category-arrow">↗</span></button>
+          <button class="category-card cat-theatre" data-category="teatro"><span class="category-symbol">◉</span><span class="category-name">Teatro e dança</span><span class="category-arrow">↗</span></button>
+          <button class="category-card cat-party" data-category="festas"><span class="category-symbol">✦</span><span class="category-name">Festas e festivais</span><span class="category-arrow">↗</span></button>
+          <button class="category-card cat-sport" data-category="esportes"><span class="category-symbol">↗</span><span class="category-name">Esportes</span><span class="category-arrow">↗</span></button>
+          <button class="category-card cat-other" data-category="outros"><span class="category-symbol">＋</span><span class="category-name">Oficinas e outros</span><span class="category-arrow">↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section container" id="sobre">
+      <div class="how-copy"><span class="section-kicker">SOBRE O GOJP</span><h2>João Pessoa tem<br><em>muita coisa acontecendo.</em></h2><p>O GoJP reúne informações sobre eventos em um só lugar para facilitar sua busca por cultura, música, lazer e entretenimento.</p></div>
+      <div class="how-steps">
+        <div class="step"><b>01</b><div><h3>Encontre</h3><p>Pesquise por evento, data ou categoria.</p></div></div>
+        <div class="step"><b>02</b><div><h3>Confira</h3><p>Veja horário, local, preço e a fonte da informação.</p></div></div>
+        <div class="step"><b>03</b><div><h3>Partiu!</h3><p>Acesse o canal oficial para saber mais ou garantir seu ingresso.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand footer-brand" href="#">Go<span>JP</span><i>.</i></a><p>A cidade tem programação.<br><strong>A gente te mostra!</strong></p><a href="#conteudo" class="back-top">Voltar ao topo ↑</a></div>
+    <div class="container footer-bottom"><span>© 2026 GoJP — Projeto acadêmico de IHC.</span><span>João Pessoa • Paraíba</span></div>
+  </footer>
+
+  <dialog class="event-dialog" id="eventDialog" aria-labelledby="dialogTitle">
+    <button class="dialog-close" id="dialogClose" aria-label="Fechar detalhes">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+</body>
+</html>
